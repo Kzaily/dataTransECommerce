@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
 
 import com.example.eCommerce.eCommerceStatus;
+import com.example.eCommerce.UserManagment.UserManagement;
 
 @Repository
 public interface ProductManagementRepository extends JpaRepository<ProductManagement, Integer> {
@@ -17,5 +18,7 @@ public interface ProductManagementRepository extends JpaRepository<ProductManage
 	
 	@Query("Select pm from ProductManagement pm where pm.id = :id and pm.status != :closedStatus")
 	public Optional<ProductManagement> findByIdAndStatus(Integer id,eCommerceStatus closedStatus);
+	@Query("Select pm from ProductManagement pm where pm.status != :closedStatus")
+	public List<ProductManagement> findByStatusNotIn(eCommerceStatus closedStatus);
 	
 }

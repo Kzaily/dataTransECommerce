@@ -5,6 +5,8 @@ import java.text.MessageFormat;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -116,5 +118,13 @@ public class UserManagementFunctions {
 		return "";
 	}
 	
+	public UserManagement getCurrentUser() {
+	    Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+	    if (principal instanceof UserDetails userDetails) {
+	        String username = userDetails.getUsername();
+	        return userManagmentRepository.findByUsername(username);
+	    }
+	    return null;
+	}
 	
 }
